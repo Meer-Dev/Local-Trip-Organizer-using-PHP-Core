@@ -14,7 +14,7 @@
                     </p>
                 </div>
                 <div class="col-md-3">
-                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <h6 class="fw-bold mb-3 text-light text-decoration-underline">Quick Links</h6>
                     <ul class="list-unstyled">
                         <?php if (isLoggedIn()): ?>
                             <li><a href="<?php echo APP_URL; ?>/index.php?page=dashboard" class="text-light text-decoration-none">Dashboard</a></li>
@@ -26,7 +26,7 @@
                     </ul>
                 </div>
                 <div class="col-md-3">
-                    <h6 class="fw-bold mb-3">Contact</h6>
+                    <h6 class="fw-bold mb-3 text-light text-decoration-underline">Contact</h6>
                     <p class="text-light small">
                         <i class="fas fa-envelope me-2"></i> Bc190404860@vu.edu.pk<br>
                         <i class="fas fa-user me-2"></i> Mahnoor (BC190404860)
