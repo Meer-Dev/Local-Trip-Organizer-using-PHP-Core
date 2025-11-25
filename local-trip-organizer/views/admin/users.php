@@ -42,7 +42,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td><?php echo $user['id']; ?></td>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            <?php if ($user['profile_image']): ?>
+                                            <?php if (isset($user['profile_image']) && !empty($user['profile_image'])): ?>
                                                 <img src="<?php echo APP_URL . '/' . $user['profile_image']; ?>" 
                                                      class="rounded-circle me-2" 
                                                      width="32" height="32" 
