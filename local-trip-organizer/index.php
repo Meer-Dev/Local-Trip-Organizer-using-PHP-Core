@@ -60,6 +60,20 @@ switch ($page) {
         }
         break;
     
+    // Hotels & Transport
+    case 'hotels':
+        require_once __DIR__ . '/views/user/hotels.php';
+        break;
+    
+    case 'transport':
+        require_once __DIR__ . '/views/user/transport.php';
+        break;
+    
+    // Notifications
+    case 'notifications':
+        require_once __DIR__ . '/views/user/notifications.php';
+        break;
+    
     // User Dashboard
     case 'dashboard':
         requireLogin();
@@ -152,6 +166,21 @@ switch ($page) {
             $controller->deleteRecommendation();
         } else {
             $controller->showRecommendations();
+        }
+        break;
+    
+    // Share Routes
+    case 'download_pdf':
+        require_once __DIR__ . '/controllers/ShareController.php';
+        $controller = new ShareController();
+        $controller->downloadPDF();
+        break;
+    
+    case 'share_email':
+        require_once __DIR__ . '/controllers/ShareController.php';
+        $controller = new ShareController();
+        if ($action === 'send') {
+            $controller->shareViaEmail();
         }
         break;
     

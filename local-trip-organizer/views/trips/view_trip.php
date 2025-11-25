@@ -84,6 +84,36 @@ $days = daysBetween($trip['start_date'], $trip['end_date']);
                 <a href="<?php echo APP_URL; ?>/index.php?page=edit_trip&id=<?php echo $trip['id']; ?>" class="btn btn-outline-secondary">
                     <i class="fas fa-edit me-2"></i> Edit Trip
                 </a>
+                
+                <!-- Share Buttons -->
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="fas fa-share-alt me-2"></i> Share
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="<?php echo APP_URL; ?>/index.php?page=download_pdf&trip_id=<?php echo $trip['id']; ?>" target="_blank">
+                                <i class="fas fa-file-pdf me-2"></i> Download PDF
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="showEmailShareModal(); return false;">
+                                <i class="fas fa-envelope me-2"></i> Share via Email
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="copyShareLink(); return false;">
+                                <i class="fas fa-link me-2"></i> Copy Link
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="shareWhatsApp(); return false;">
+                                <i class="fab fa-whatsapp me-2"></i> Share on WhatsApp
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
                 <button class="btn btn-outline-danger" onclick="if(confirm('Delete this trip?')) window.location='<?php echo APP_URL; ?>/index.php?page=delete_trip&id=<?php echo $trip['id']; ?>'">
                     <i class="fas fa-trash me-2"></i> Delete
                 </button>
@@ -183,5 +213,105 @@ $days = daysBetween($trip['start_date'], $trip['end_date']);
         </div>
     </div>
 </div>
+
+<!-- Email Share Modal -->
+<div class="modal fade" id="emailShareModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Share Trip via Email</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="emailShareForm">
+                    <input type="hidden" name="trip_id" value="<?php echo $trip['id']; ?>">
+                    <div class="mb-3">
+                        <label class="form-label">Recipient Email *</label>
+                        <input type="email" class="form-control" name="email" required placeholder="friend@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Personal Message (Optional)</label>
+                        <textarea class="form-control" name="message" rows="3" placeholder="Add a personal message..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="sendEmailShare()">
+                    <i class="fas fa-paper-plane me-2"></i> Send
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const tripId = <?php echo $trip['id']; ?>;
+const tripTitle = <?php echo json_encode($trip['title']); ?>;
+const tripCity = <?php echo json_encode($trip['city']); ?>;
+const tripDates = '<?php echo date('M d', strtotime($trip['start_date'])) . ' - ' . date('M d, Y', strtotime($trip['end_date'])); ?>';
+
+function showEmailShareModal() {
+    new bootstrap.Modal(document.getElementById('emailShareModal')).show();
+}
+
+function sendEmailShare() {
+    const form = document.getElementById('emailShareForm');
+    const formData = new FormData(form);
+    
+    fetch('<?php echo APP_URL; ?>/index.php?page=share_email&action=send', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Trip shared successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('emailShareModal')).hide();
+            form.reset();
+        } else {
+            alert(data.message || 'Failed to share trip');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while sharing');
+    });
+}
+
+function copyShareLink() {
+    const link = '<?php echo APP_URL; ?>/index.php?page=view_trip&id=' + tripId;
+    
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(link).then(() => {
+            alert('Link copied to clipboard!');
+        }).catch(() => {
+            fallbackCopyLink(link);
+        });
+    } else {
+        fallbackCopyLink(link);
+    }
+}
+
+function fallbackCopyLink(link) {
+    const textarea = document.createElement('textarea');
+    textarea.value = link;
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+        document.execCommand('copy');
+        alert('Link copied to clipboard!');
+    } catch (err) {
+        alert('Failed to copy link. Please copy manually: ' + link);
+    }
+    document.body.removeChild(textarea);
+}
+
+function shareWhatsApp() {
+    const message = `Check out my trip: ${tripTitle}\n📍 ${tripCity}\n📅 ${tripDates}\n\nView details: <?php echo APP_URL; ?>/index.php?page=view_trip&id=${tripId}`;
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+}
+</script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

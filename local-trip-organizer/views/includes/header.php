@@ -55,6 +55,92 @@
                                     <i class="fas fa-plus-circle me-1"></i> New Trip
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?php echo APP_URL; ?>/index.php?page=hotels">
+                                    <i class="fas fa-hotel me-1"></i> Hotels
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?php echo APP_URL; ?>/index.php?page=transport">
+                                    <i class="fas fa-bus me-1"></i> Transport
+                                </a>
+                            </li>
+                        <?php endif; ?>
+                        
+                        <!-- Notifications Bell -->
+                        <?php
+                        if (!isAdmin()) {
+                            try {
+                                require_once __DIR__ . '/../../models/Notification.php';
+                                $notifModel = new Notification();
+                                $unread_count = $notifModel->getUnreadCount($_SESSION['user_id']);
+                                $recent_notifications = $notifModel->getUserNotifications($_SESSION['user_id'], 5);
+                            } catch (Exception $e) {
+                                // Table doesn't exist yet, set defaults
+                                $unread_count = 0;
+                                $recent_notifications = [];
+                            }
+                        }
+                        ?>
+                        <?php if (!isAdmin()): ?>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link position-relative" href="#" id="notifDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-bell"></i>
+                                <?php if ($unread_count > 0): ?>
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        <?php echo $unread_count > 9 ? '9+' : $unread_count; ?>
+                                    </span>
+                                <?php endif; ?>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" style="min-width: 320px; max-height: 400px; overflow-y: auto;">
+                                <li class="dropdown-header d-flex justify-content-between align-items-center">
+                                    <span>Notifications</span>
+                                    <?php if ($unread_count > 0): ?>
+                                        <a href="<?php echo APP_URL; ?>/index.php?page=notifications" class="badge bg-primary text-decoration-none">
+                                            View All
+                                        </a>
+                                    <?php endif; ?>
+                                </li>
+                                <?php if (empty($recent_notifications)): ?>
+                                    <li class="dropdown-item text-center text-muted py-3">
+                                        <i class="fas fa-bell-slash mb-2"></i><br>
+                                        No notifications
+                                    </li>
+                                <?php else: ?>
+                                    <?php foreach ($recent_notifications as $notif): ?>
+                                        <li>
+                                            <a class="dropdown-item <?php echo $notif['is_read'] ? '' : 'bg-light'; ?>" 
+                                               href="<?php echo APP_URL; ?>/index.php?page=notifications">
+                                                <div class="d-flex">
+                                                    <div class="flex-shrink-0">
+                                                        <?php
+                                                        $icon_map = [
+                                                            'trip_reminder' => 'fa-plane text-primary',
+                                                            'activity_reminder' => 'fa-calendar-check text-success',
+                                                            'expense_alert' => 'fa-exclamation-triangle text-warning',
+                                                            'system' => 'fa-info-circle text-info'
+                                                        ];
+                                                        $icon = $icon_map[$notif['type']] ?? 'fa-bell text-muted';
+                                                        ?>
+                                                        <i class="fas <?php echo $icon; ?>"></i>
+                                                    </div>
+                                                    <div class="flex-grow-1 ms-2">
+                                                        <div class="fw-semibold small"><?php echo htmlspecialchars(truncate($notif['title'], 40)); ?></div>
+                                                        <div class="text-muted" style="font-size: 0.75rem;"><?php echo timeAgo($notif['created_at']); ?></div>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    <?php endforeach; ?>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item text-center small text-primary" href="<?php echo APP_URL; ?>/index.php?page=notifications">
+                                            View All Notifications
+                                        </a>
+                                    </li>
+                                <?php endif; ?>
+                            </ul>
+                        </li>
                         <?php endif; ?>
                         
                         <li class="nav-item dropdown">
