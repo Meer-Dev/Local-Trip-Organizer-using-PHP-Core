@@ -30,9 +30,9 @@ define('ADMIN_PASSWORD', 'admin123'); // Will be hashed in database
 // Email Configuration (for trip sharing)
 define('SMTP_HOST', 'smtp.gmail.com');
 define('SMTP_PORT', 587);
-define('SMTP_USER', 'your-email@gmail.com');
+define('SMTP_USER', 'Bc190404860@vu.edu.pk');
 define('SMTP_PASS', 'your-app-password');
-define('SMTP_FROM', 'noreply@triporganizer.com');
+define('SMTP_FROM', 'Bc190404860@vu.edu.pk');
 define('SMTP_FROM_NAME', 'Local Trip Organizer');
 
 // Timezone

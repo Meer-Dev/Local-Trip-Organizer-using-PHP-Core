@@ -28,14 +28,18 @@
                 <div class="col-md-3">
                     <h6 class="fw-bold mb-3">Contact</h6>
                     <p class="text-muted small">
-                        <i class="fas fa-envelope me-2"></i> info@triporganizer.com<br>
-                        <i class="fas fa-phone me-2"></i> +92 300 1234567
+                        <i class="fas fa-envelope me-2"></i> Bc190404860@vu.edu.pk<br>
+                        <i class="fas fa-user me-2"></i> Mahnoor (BC190404860)
                     </p>
                 </div>
             </div>
             <hr class="my-4 bg-secondary">
-            <div class="text-center text-muted">
-                <small>&copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?>. All rights reserved.</small>
+            <div class="text-center">
+                <small class="text-white">
+                    &copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?>. All rights reserved.<br>
+                    Developed by <strong>Mahnoor</strong> | Student ID: <strong>BC190404860</strong><br>
+                    Contact: <a href="mailto:Bc190404860@vu.edu.pk" class="text-white text-decoration-none">Bc190404860@vu.edu.pk</a>
+                </small>
             </div>
         </div>
     </footer>
