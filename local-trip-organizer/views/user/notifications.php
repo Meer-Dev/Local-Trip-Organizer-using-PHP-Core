@@ -1,30 +1,6 @@
 <?php
 $page_title = 'Notifications';
 require_once __DIR__ . '/../includes/header.php';
-require_once __DIR__ . '/../models/Notification.php';
-
-requireLogin();
-
-$notificationModel = new Notification();
-
-// Handle actions
-if (isset($_GET['action'])) {
-    if ($_GET['action'] === 'mark_read' && isset($_GET['id'])) {
-        $notificationModel->markAsRead($_GET['id'], $_SESSION['user_id']);
-        redirect('index.php?page=notifications');
-    } elseif ($_GET['action'] === 'mark_all_read') {
-        $notificationModel->markAllAsRead($_SESSION['user_id']);
-        setFlash('success', 'All notifications marked as read');
-        redirect('index.php?page=notifications');
-    } elseif ($_GET['action'] === 'delete' && isset($_GET['id'])) {
-        $notificationModel->delete($_GET['id'], $_SESSION['user_id']);
-        setFlash('success', 'Notification deleted');
-        redirect('index.php?page=notifications');
-    }
-}
-
-$notifications = $notificationModel->getUserNotifications($_SESSION['user_id'], 50);
-$unread_count = $notificationModel->getUnreadCount($_SESSION['user_id']);
 ?>
 
 <div class="container py-4">
@@ -41,20 +17,7 @@ $unread_count = $notificationModel->getUnreadCount($_SESSION['user_id']);
                 <a href="?page=notifications&action=mark_all_read" class="btn btn-outline-primary">
                     <i class="fas fa-check-double me-1"></i> Mark All as Read
                 </a>
-            <?php endif; ?>
-        </div>
-    </div>
-    
-    <?php if (empty($notifications)): ?>
-        <div class="card border-0 shadow-sm">
-            <div class="card-body text-center py-5">
-                <i class="fas fa-bell-slash fa-3x text-muted mb-3"></i>
-                <h5 class="text-muted">No notifications yet</h5>
-                <p class="text-muted">We'll notify you about your trips and activities here</p>
-            </div>
-        </div>
-    <?php else: ?>
-        <div class="card border-0 shadow-sm">
+        <div class="glass-card">
             <div class="list-group list-group-flush">
                 <?php foreach ($notifications as $notification): ?>
                     <div class="list-group-item <?php echo $notification['is_read'] ? '' : 'bg-light'; ?>">

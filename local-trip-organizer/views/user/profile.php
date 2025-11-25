@@ -6,7 +6,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card border-0 shadow">
+            <div class="glass-card">
                 <div class="card-header bg-white border-0 py-3">
                     <h4 class="fw-bold mb-0">
                         <i class="fas fa-user-circle text-primary me-2"></i>

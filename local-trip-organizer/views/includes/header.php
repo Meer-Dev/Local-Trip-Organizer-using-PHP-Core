@@ -15,7 +15,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/style.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/responsive.css?v=<?php echo time(); ?>">
     
     <?php if (isset($include_maps) && $include_maps): ?>
     <!-- Google Maps API -->
@@ -24,7 +25,7 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark glass sticky-top">
         <div class="container-fluid">
             <a class="navbar-brand fw-bold" href="<?php echo APP_URL; ?>/index.php">
                 <i class="fas fa-plane-departure me-2"></i>

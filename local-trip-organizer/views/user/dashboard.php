@@ -19,7 +19,7 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- Statistics Cards -->
     <div class="row g-4 mb-4">
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm stat-card">
+            <div class="glass-card stat-card">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
@@ -35,7 +35,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm stat-card">
+            <div class="glass-card stat-card">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
@@ -51,7 +51,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm stat-card">
+            <div class="glass-card stat-card">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
@@ -86,7 +86,7 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- Quick Actions -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card border-0 shadow-sm">
+            <div class="glass-card">
                 <div class="card-body">
                     <h5 class="fw-bold mb-3">Quick Actions</h5>
                     <div class="d-flex gap-2 flex-wrap">
@@ -102,7 +102,7 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- Trips Section -->
     <div class="row">
         <div class="col-12">
-            <div class="card border-0 shadow-sm">
+            <div class="glass-card">
                 <div class="card-header bg-white border-0 py-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <h5 class="fw-bold mb-0">My Trips</h5>
@@ -122,7 +122,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <div class="row g-3">
                             <?php foreach ($trips as $trip): ?>
                                 <div class="col-md-6 col-lg-4">
-                                    <div class="card trip-card border-0 shadow-sm h-100">
+                                    <div class="card trip-card glass-card h-100">
                                         <div class="card-body">
                                             <div class="d-flex justify-content-between align-items-start mb-2">
                                                 <h6 class="fw-bold mb-0"><?php echo htmlspecialchars($trip['title']); ?></h6>

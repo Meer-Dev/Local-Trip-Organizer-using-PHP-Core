@@ -244,14 +244,14 @@ function getCategoryIcon($category) {
  */
 function getCategoryColor($category) {
     $colors = [
-        'food' => '#FF6B6B',
-        'transport' => '#4ECDC4',
-        'hotel' => '#45B7D1',
-        'shopping' => '#FFA07A',
-        'entertainment' => '#98D8C8',
-        'other' => '#95A5A6'
+        'food' => '#f59e0b',          // Sunset Amber
+        'transport' => '#0ea5e9',     // Ocean Blue
+        'hotel' => '#14b8a6',         // Teal
+        'shopping' => '#ec4899',      // Pink
+        'entertainment' => '#8b5cf6', // Violet
+        'other' => '#64748b'          // Slate
     ];
-    return $colors[$category] ?? '#95A5A6';
+    return $colors[$category] ?? '#64748b';
 }
 
 /**

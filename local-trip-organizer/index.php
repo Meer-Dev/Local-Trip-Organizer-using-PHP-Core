@@ -71,7 +71,17 @@ switch ($page) {
     
     // Notifications
     case 'notifications':
-        require_once __DIR__ . '/views/user/notifications.php';
+        require_once __DIR__ . '/controllers/NotificationController.php';
+        $controller = new NotificationController();
+        if ($action === 'mark_read') {
+            $controller->markRead();
+        } elseif ($action === 'mark_all_read') {
+            $controller->markAllRead();
+        } elseif ($action === 'delete') {
+            $controller->delete();
+        } else {
+            $controller->index();
+        }
         break;
     
     // User Dashboard

@@ -51,7 +51,7 @@ function getTransportIcon($type) {
     </div>
     
     <!-- Filters -->
-    <div class="card border-0 shadow-sm mb-4">
+    <div class="glass-card mb-4">
         <div class="card-body">
             <form method="GET" action="" class="row g-3">
                 <input type="hidden" name="page" value="transport">

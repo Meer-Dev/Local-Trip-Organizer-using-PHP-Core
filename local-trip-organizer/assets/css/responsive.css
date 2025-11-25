@@ -1,0 +1,126 @@
+/* Custom Responsive Styles for Local Trip Organizer */
+
+/* === MOBILE FIRST OVERRIDES === */
+@media (max-width: 576px) {
+
+    /* Layout & Spacing */
+    .container-fluid,
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .main-content {
+        padding-top: 1rem;
+    }
+
+    /* Typography */
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    h2 {
+        font-size: 1.75rem !important;
+    }
+
+    h3 {
+        font-size: 1.5rem !important;
+    }
+
+    .hero-section {
+        padding: 4rem 0;
+        text-align: center;
+    }
+
+    .hero-section h1 {
+        font-size: 2.25rem !important;
+    }
+
+    /* Cards */
+    .card-body {
+        padding: 1.25rem;
+    }
+
+    .feature-card {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-group .btn {
+        width: 100%;
+        border-radius: var(--border-radius-sm) !important;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Navigation */
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    /* Tables */
+    .table-responsive {
+        border: 0;
+    }
+
+    .table-responsive .table {
+        min-width: 600px;
+        /* Force scroll */
+    }
+}
+
+/* === TABLET ADJUSTMENTS === */
+@media (min-width: 577px) and (max-width: 991px) {
+    .hero-section {
+        padding: 5rem 0;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+}
+
+/* === GENERAL UTILITIES === */
+/* Touch Targets */
+@media (hover: none) and (pointer: coarse) {
+
+    .btn,
+    .nav-link,
+    .form-control,
+    .form-select {
+        min-height: 48px;
+        /* Accessible touch target */
+    }
+}
+
+/* Print Styles */
+@media print {
+
+    .no-print,
+    .navbar,
+    .footer,
+    .btn-floating {
+        display: none !important;
+    }
+
+    .card {
+        border: 1px solid #ddd;
+        box-shadow: none !important;
+    }
+
+    body {
+        background: white;
+    }
+}

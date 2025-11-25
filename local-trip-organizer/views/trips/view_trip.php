@@ -8,7 +8,7 @@ $days = daysBetween($trip['start_date'], $trip['end_date']);
 
 <div class="container py-4">
     <!-- Trip Header -->
-    <div class="card border-0 shadow-sm mb-4">
+    <div class="glass-card mb-4">
         <div class="card-body p-4">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
@@ -38,7 +38,7 @@ $days = daysBetween($trip['start_date'], $trip['end_date']);
     <!-- Quick Stats -->
     <div class="row g-3 mb-4">
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
+            <div class="glass-card">
                 <div class="card-body text-center">
                     <h4 class="fw-bold text-primary mb-1"><?php echo formatCurrency($trip['budget']); ?></h4>
                     <p class="text-muted small mb-0">Budget</p>
@@ -46,7 +46,7 @@ $days = daysBetween($trip['start_date'], $trip['end_date']);
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
+            <div class="glass-card">
                 <div class="card-body text-center">
                     <h4 class="fw-bold text-danger mb-1"><?php echo formatCurrency($total_expenses); ?></h4>
                     <p class="text-muted small mb-0">Total Expenses</p>
@@ -54,7 +54,7 @@ $days = daysBetween($trip['start_date'], $trip['end_date']);
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
+            <div class="glass-card">
                 <div class="card-body text-center">
                     <h4 class="fw-bold text-success mb-1"><?php echo formatCurrency($trip['budget'] - $total_expenses); ?></h4>
                     <p class="text-muted small mb-0">Remaining</p>
@@ -62,7 +62,7 @@ $days = daysBetween($trip['start_date'], $trip['end_date']);
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
+            <div class="glass-card">
                 <div class="card-body text-center">
                     <h4 class="fw-bold text-info mb-1"><?php echo count($itinerary); ?></h4>
                     <p class="text-muted small mb-0">Activities</p>
@@ -72,7 +72,7 @@ $days = daysBetween($trip['start_date'], $trip['end_date']);
     </div>
     
     <!-- Action Buttons -->
-    <div class="card border-0 shadow-sm mb-4">
+    <div class="glass-card mb-4">
         <div class="card-body">
             <div class="d-flex gap-2 flex-wrap">
                 <a href="<?php echo APP_URL; ?>/index.php?page=itinerary&trip_id=<?php echo $trip['id']; ?>" class="btn btn-primary">
